@@ -1,0 +1,18 @@
+services:
+  polydial-webhooks:
+    build: .
+    image: polydial-webhooks:latest
+    container_name: polydial-webhooks
+    restart: unless-stopped
+    env_file: .env
+    # Bound to localhost only: the outside world reaches it through nginx.
+    ports:
+      - "127.0.0.1:5100:5100"
+    # Lets the container reach services on the host (e.g. n8n on :5678, API on :5000)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
